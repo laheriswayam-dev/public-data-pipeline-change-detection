@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataGuard — Clothing Data Checker</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="scene-backdrop" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="sidebar-scrim" id="sidebar-scrim" aria-hidden="true"></div>
+
+  <div class="viewport-frame">
+    <div class="browser-stage">
+      <div class="stage-body">
+        <!-- Floating Vertical Smoked-Glass Pill Navigation -->
+        <aside class="glass-rail-nav" id="app-sidebar" aria-label="Primary Navigation">
+          <div class="rail-header">
+            <div class="brand-lockup">
+              <span class="brand-mark" aria-hidden="true">DG</span>
+              <div>
+                <div class="brand-title">DataGuard</div>
+                <div class="brand-subtitle">Clothing Data</div>
+              </div>
+            </div>
+            <button type="button" class="sidebar-close-btn" id="btn-sidebar-close" title="Close navigation panel" aria-label="Close navigation menu">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <nav class="rail-nav">
+            <button type="button" class="nav-btn active" data-view="home" id="nav-home" data-tip="Home" aria-label="Home" aria-current="page">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span class="nav-label">Home</span>
+              </span>
+            </button>
+
+            <button type="button" class="nav-btn" data-view="import" id="nav-import" data-tip="Import Data" aria-label="Import Data">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span class="nav-label">Import Data</span>
+              </span>
+            </button>
+
+            <button type="button" class="nav-btn" data-view="review" id="nav-review" data-tip="Review &amp; Fix" aria-label="Review &amp; Fix">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span class="nav-label">Review &amp; Fix</span>
+              </span>
+              <span class="nav-badge warn" id="badge-review-count">0</span>
+            </button>
+
+            <button type="button" class="nav-btn" data-view="catalogue" id="nav-catalogue" data-tip="Clean Catalogue" aria-label="Clean Catalogue">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span class="nav-label">Clean Catalogue</span>
+              </span>
+              <span class="nav-badge" id="badge-catalogue-count">0</span>
+            </button>
+
+            <button type="button" class="nav-btn" data-view="reports" id="nav-reports" data-tip="Reports" aria-label="Reports">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span class="nav-label">Reports</span>
+              </span>
+            </button>
+
+            <div class="nav-divider" role="separator"></div>
+
+            <button type="button" class="nav-btn secondary-nav" data-view="adv-schema" id="nav-adv-schema" data-tip="File Format Check" aria-label="File Format Check">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+                <span class="nav-label">File Format Check</span>
+              </span>
+            </button>
+
+            <button type="button" class="nav-btn secondary-nav" data-view="adv-distribution" id="nav-adv-distribution" data-tip="Data Changes" aria-label="Data Changes">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span class="nav-label">Data Changes</span>
+              </span>
+            </button>
+
+            <button type="button" class="nav-btn secondary-nav" data-view="adv-history" id="nav-adv-history" data-tip="Inspection History" aria-label="Inspection History">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span class="nav-label">Inspection History</span>
+              </span>
+            </button>
+
+            <button type="button" class="nav-btn secondary-nav" data-view="adv-quality" id="nav-adv-quality" data-tip="Data Checks" aria-label="Data Checks">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span class="nav-label">Data Checks</span>
+              </span>
+            </button>
+
+            <button type="button" class="nav-btn secondary-nav" data-view="adv-raw-archive" id="nav-adv-raw-archive" data-tip="Original Uploads" aria-label="Original Uploads">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+                <span class="nav-label">Original Uploads</span>
+              </span>
+            </button>
+          </nav>
+        </aside>
+
+        <!-- Main Floating Frosted Glass Workspace -->
+        <div class="glass-workspace">
+          <header class="workspace-compact-bar" aria-label="Workspace Header">
+            <div class="compact-bar-left">
+              <button type="button" class="compact-menu-btn" id="btn-mobile-menu" title="Toggle navigation labels" aria-label="Toggle navigation menu" aria-expanded="false">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+              </button>
+              <span class="compact-brand-dot" aria-hidden="true">DG</span>
+              <div class="topbar-breadcrumb" id="topbar-breadcrumb">DataGuard / <strong>Home</strong></div>
+            </div>
+            <span class="demo-chip" title="Using synthetic sample data">Demo Data</span>
+          </header>
+
+          <main class="content-container" id="main-content" tabindex="-1">
+            <!-- Global Status Feedback Banner -->
+            <div id="status-banner" class="alert-banner hidden" role="status" aria-live="polite">
+              <span id="status-banner-text"></span>
+              <button type="button" class="btn btn-sm btn-ghost" id="status-banner-close">Dismiss</button>
+            </div>
+
+            <!-- ================================================================
+                 1. HOME PAGE (Asymmetric Reference Two-Column Glass Composition)
+                 ================================================================ -->
+            <section id="view-home" class="view-section">
+              <div class="home-dashboard-grid">
+                <!-- Left Main Analytical Column (~67%) -->
+                <div class="home-left-col">
+                  <div class="home-header-row">
+                    <h1>DataGuard</h1>
+                    <span class="badge badge-info badge-plain home-header-pill">Pipeline Overview</span>
+                  </div>
+
+                  <!-- Compact Smoked-Glass Metric Bar -->
+                  <div class="home-metrics-strip">
+                    <div class="home-metric-item">
+                      <span class="metric-circle-icon teal" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                      </span>
+                      <div class="metric-copy">
+                        <div class="summary-pill-label">Clean Products</div>
+                        <div class="summary-pill-value tnum" id="home-catalogue-count">—</div>
+                        <div class="summary-pill-sub" id="home-catalogue-sub">All approved products</div>
+                      </div>
+                    </div>
+
+                    <div class="home-metric-item">
+                      <span class="metric-circle-icon amber" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+                      </span>
+                      <div class="metric-copy">
+                        <div class="summary-pill-label">Need Review</div>
+                        <div class="summary-pill-value tnum" id="home-attention-count">—</div>
+                        <div class="summary-pill-sub" id="home-attention-sub">Across all imports</div>
+                      </div>
+                    </div>
+
+                    <div class="home-metric-item">
+                      <span class="metric-circle-icon neutral" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      </span>
+                      <div class="metric-copy">
+                        <div class="summary-pill-label">Inspections</div>
+                        <div class="summary-pill-value tnum" id="home-inspections-count">—</div>
+                        <div class="summary-pill-sub" id="home-inspections-sub">Total checks run</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Featured Translucent Data Changes Chart -->
+                  <div class="home-section-head">
+                    <h2>Data Changes</h2>
+                    <div class="home-chart-controls">
+                      <select class="select glass-select-sm" id="home-chart-scope" aria-label="Chart inspection range">
+                        <option value="ALL">All Inspections</option>
+                        <option value="RECENT5">Latest 5</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="home-chart-glass">
+                    <div class="home-chart-header">
+                      <div>
+                        <div class="home-chart-title">Quality &amp; Volume Trend</div>
+                        <div class="home-chart-sub">Incoming records vs clean valid rows</div>
+                      </div>
+                      <div class="home-chart-legend">
+                        <span class="legend-dot-item"><i class="dot amber"></i>Received</span>
+                        <span class="legend-dot-item"><i class="dot teal"></i>Valid Clean</span>
+                        <span class="legend-dot-item"><i class="dot coral"></i>Held / Drift</span>
+                      </div>
+                    </div>
+                    <div id="home-chart-canvas" class="home-chart-canvas"></div>
+                  </div>
+
+                  <!-- Bottom Left Two-Card Quality & Source Split -->
+                  <div class="home-bottom-grid">
+                    <div class="home-sub-panel">
+                      <div class="sub-panel-head">
+                        <span>Dataset Quality</span>
+                        <button type="button" class="sub-link-btn" id="btn-home-quality-link">Data Checks &rarr;</button>
+                      </div>
+                      <div class="quality-meter-list" id="home-quality-meters">
+                        <div class="quality-meter-card">
+                          <div class="qm-value tnum" id="home-clean-pct">—</div>
+                          <div class="qm-track"><div class="qm-fill amber" id="home-clean-bar" style="width:0%;"></div></div>
+                          <div class="qm-label">Approved Ratio</div>
+                        </div>
+                        <div class="quality-meter-card">
+                          <div class="qm-value tnum" id="home-resolved-pct">—</div>
+                          <div class="qm-track"><div class="qm-fill teal" id="home-resolved-bar" style="width:0%;"></div></div>
+                          <div class="qm-label">Review Completion</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="home-sub-panel">
+                      <div class="sub-panel-head">
+                        <span>Dataset Summary</span>
+                        <button type="button" class="sub-link-btn" id="btn-home-dist-link">Details &rarr;</button>
+                      </div>
+                      <div class="summary-mini-split">
+                        <div>
+                          <div class="mini-kicker">Total Received</div>
+                          <div class="mini-big-num tnum" id="home-total-received">—</div>
+                          <span class="mini-teal-chip tnum" id="home-latest-ratio">—</span>
+                        </div>
+                        <div class="mini-bars-box" id="home-mini-bars" aria-label="Recent inspection volume bars"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Secondary Status & Recent Activity Column (~33%) -->
+                <aside class="home-right-panel" aria-label="Storage and Latest Inspections">
+                  <div class="right-panel-top">
+                    <span class="right-panel-heading">System Health</span>
+                    <button type="button" class="right-icon-link" id="btn-home-raw-link" title="Open Original Uploads" aria-label="Open Original Uploads">
+                      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+                    </button>
+                  </div>
+
+                  <!-- Live MongoDB Atlas & SQLite Status -->
+                  <div class="db-status-stack" id="sidebar-db-status" aria-label="Storage connection statuses">
+                    <div class="db-status-item glass-status-row" id="sidebar-mongo-status" title="Raw source archive">
+                      <div class="db-status-line">
+                        <span class="status-dot warn" id="sidebar-mongo-dot" aria-hidden="true"></span>
+                        <span class="db-status-name">MongoDB Atlas</span>
+                        <span class="db-status-state warn" id="sidebar-mongo-state">Checking…</span>
+                      </div>
+                      <div class="db-status-role" id="home-mongo-sub">Original uploads</div>
+                    </div>
+                    <div class="db-status-item glass-status-row" id="sidebar-sqlite-status" title="Curated catalogue and quarantine">
+                      <div class="db-status-line">
+                        <span class="status-dot" id="sidebar-sqlite-dot" aria-hidden="true"></span>
+                        <span class="db-status-name">SQLite</span>
+                        <span class="db-status-state ok" id="sidebar-sqlite-state">Checking…</span>
+                      </div>
+                      <div class="db-status-role">Clean &amp; review data</div>
+                    </div>
+                  </div>
+
+                  <!-- Quick Access Row -->
+                  <div class="home-quick-actions" role="group" aria-label="Quick workflow shortcuts">
+                    <button type="button" class="quick-act-btn" data-goto="import">
+                      <span class="quick-act-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+                      <span>Import</span>
+                    </button>
+                    <button type="button" class="quick-act-btn" data-goto="review">
+                      <span class="quick-act-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+                      <span>Review</span>
+                    </button>
+                    <button type="button" class="quick-act-btn" data-goto="catalogue">
+                      <span class="quick-act-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+                      <span>Catalogue</span>
+                    </button>
+                    <button type="button" class="quick-act-btn" data-goto="reports">
+                      <span class="quick-act-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+                      <span>Reports</span>
+                    </button>
+                  </div>
+
+                  <!-- Featured Latest Inspection Highlight Card -->
+                  <div class="latest-inspection-card" id="home-last-inspection-bar">
+                    <div class="lic-top">
+                      <span class="lic-kicker">Last Inspection</span>
+                      <span class="lic-id mono" id="home-latest-run-badge">—</span>
+                    </div>
+                    <div class="lic-source mono" id="home-last-source">Waiting for first import</div>
+                    <div class="lic-bottom">
+                      <span class="lic-status" id="home-last-status">—</span>
+                      <button type="button" class="lic-open-btn" id="btn-home-latest-details">Open &rarr;</button>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+
+              <!-- Full-Width Recent Inspections Panel (Latest 3) -->
+              <div class="home-recent-panel">
+                <div class="home-recent-head">
+                  <div class="home-recent-title-wrap">
+                    <span class="home-recent-title">Recent Inspections</span>
+                    <span class="mono right-archive-mini" id="home-archive-summary">—</span>
+                  </div>
+                  <button type="button" class="sub-link-btn home-all-link" id="btn-home-see-history">
+                    <span>All Inspections &rarr;</span>
+                  </button>
+                </div>
+                <div class="activity-list glass-activity-list home-recent-list" id="home-activity-list"></div>
+              </div>
+            </section>
+
+        <!-- ================================================================
+             2. IMPORT DATA PAGE
+             ================================================================ -->
+        <section id="view-import" class="view-section hidden">
+          <div class="page-header">
+            <div>
+              <h1>Import Data</h1>
+              <p>Upload a CSV or JSON file, or choose a sample below.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-toggle-upload">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Upload File</span>
+            </button>
+          </div>
+
+          <!-- Custom CSV / JSON File Upload Area -->
+          <div class="panel hidden" id="upload-dataset-panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Upload File</div>
+                <div class="panel-subtitle">Choose a .csv or .json file (max 2 MB).</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" id="btn-upload-close">Cancel</button>
+            </div>
+            <div class="panel-body">
+              <div id="upload-error-banner" class="alert-banner error hidden" role="alert" tabindex="-1"></div>
+
+              <input type="file" id="upload-file-input" class="hidden" accept=".csv,.json,text/csv,application/json" />
+
+              <div id="upload-dropzone" class="upload-dropzone">
+                <div class="upload-dropzone-title">Drop a CSV or JSON file here</div>
+                <div class="action-group">
+                  <button type="button" class="btn btn-primary" id="btn-choose-file">Choose File</button>
+                  <button type="button" class="btn" id="btn-upload-cancel-empty">Cancel</button>
+                </div>
+                <div class="upload-dropzone-meta">.csv or .json &middot; Max 2 MB</div>
+              </div>
+
+              <div id="upload-preview-area" class="hidden">
+                <div class="upload-file-bar">
+                  <div class="upload-file-details">
+                    <span class="mono" id="upload-file-name" style="font-weight:600; color:var(--text-primary);"></span>
+                    <span class="badge badge-info badge-plain" id="upload-file-format">CSV</span>
+                    <span class="mono" id="upload-file-size" style="color:var(--text-muted);"></span>
+                    <span class="badge badge-neutral badge-plain" id="upload-file-count"></span>
+                  </div>
+                  <div class="action-group">
+                    <button type="button" class="btn btn-sm" id="btn-upload-remove">Remove</button>
+                    <button type="button" class="btn btn-sm btn-ghost" id="btn-upload-cancel">Cancel</button>
+                  </div>
+                </div>
+
+                <div style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:6px;">
+                  Columns (<span id="upload-col-count" class="tnum">0</span>)
+                </div>
+                <div class="upload-col-chips" id="upload-detected-cols"></div>
+
+                <div class="table-wrap" style="border:1px solid var(--border-hairline); border-radius:var(--radius-sm);">
+                  <table class="data-table">
+                    <thead id="upload-preview-thead"></thead>
+                    <tbody id="upload-preview-tbody"></tbody>
+                  </table>
+                </div>
+
+                <div class="upload-footer-bar">
+                  <span style="font-size:12.5px; color:var(--text-secondary);">Records are checked before saving to Clean Catalogue.</span>
+                  <div class="action-group">
+                    <button type="button" class="btn" id="btn-upload-cancel-footer">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="btn-inspect-upload">Inspect File</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-sub-label">Sample Files</div>
+          <div class="sources-select-grid" id="import-sources-grid"></div>
+
+          <!-- Selected Source Preview & Inspect Action -->
+          <div class="panel" id="import-preview-panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title" id="import-preview-title">File Preview</div>
+                <div class="panel-subtitle" id="import-preview-subtitle">First rows from selected file.</div>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-inspect-data">
+                Inspect Data
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead id="import-preview-thead"></thead>
+                <tbody id="import-preview-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Plain-Language Inspection Result Summary -->
+          <div class="panel hidden" id="import-result-panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title" id="import-result-title">Inspection Summary</div>
+                <div class="panel-subtitle" id="import-result-subtitle">Results from automated checks.</div>
+              </div>
+              <div class="action-group">
+                <button type="button" class="btn btn-sm" id="btn-import-view-tech">Format Details</button>
+                <button type="button" class="btn btn-sm btn-primary" id="btn-import-go-review">Open Review &amp; Fix</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="import-decision-banner" class="alert-banner info" style="margin-bottom:12px;"></div>
+              <div id="import-mongo-note" class="alert-banner hidden" style="margin-bottom:16px; font-size:12.5px;"></div>
+
+              <div class="plain-stats-row" id="import-plain-stats"></div>
+
+              <!-- Plain-Language Schema Change Explanation (shown when format changed) -->
+              <div id="import-schema-plain-box" class="hidden"></div>
+            </div>
+          </div>
+
+          <!-- Collapsible Demo Reset -->
+          <details class="collapsible-box">
+            <summary>
+              <span>Reset Demo Data</span>
+              <span class="mono" style="font-size:11px; color:var(--text-muted);">Expand</span>
+            </summary>
+            <div class="panel-body" style="border-top:1px solid var(--border-hairline); display:flex; flex-direction:column; gap:20px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-weight:600; font-size:13.5px; color:var(--text-primary);">Reset Demo Data</div>
+                  <p style="font-size:12.5px; color:var(--text-secondary);">Clear current products and history to start fresh. Type <code>RESET DATAGUARD</code> to confirm.</p>
+                </div>
+                <div class="action-group">
+                  <button type="button" class="btn btn-sm" id="btn-run-all-stages">Re-check All 4 Samples</button>
+                  <button type="button" class="btn btn-sm btn-danger" id="btn-reset-demo">Reset Demo Data…</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- ================================================================
+             3. REVIEW & FIX PAGE
+             ================================================================ -->
+        <section id="view-review" class="view-section hidden">
+          <div class="page-header">
+            <div>
+              <h1 title="Storage: SQLite (quarantine_records)">Review &amp; Fix</h1>
+              <p>Check flagged items, fix errors, and approve clean products.</p>
+            </div>
+          </div>
+
+          <div id="review-run-banner" class="run-filter-banner hidden" role="status" aria-live="polite">
+            <div class="run-filter-info">
+              <div class="run-filter-title" id="review-run-banner-title">Reviewing Inspection</div>
+              <div class="run-filter-meta" id="review-run-banner-meta"></div>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-sm" id="btn-review-clear-run">Show All</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="toolbar">
+              <div class="filter-pills" id="review-filter-pills" role="group" aria-label="Filter flagged products">
+                <button type="button" class="pill-btn active" data-issue="ALL">Needs Review</button>
+                <button type="button" class="pill-btn" data-issue="PENDING_APPROVAL">Waiting for Approval</button>
+                <button type="button" class="pill-btn" data-issue="MISSING_VALUE">Missing Price</button>
+                <button type="button" class="pill-btn" data-issue="DUPLICATE">Duplicates</button>
+                <button type="button" class="pill-btn" data-issue="INVALID_ENTRY">Invalid Price / Size</button>
+                <button type="button" class="pill-btn" data-issue="SCHEMA_DRIFT">Format Changed</button>
+                <button type="button" class="pill-btn" data-issue="CATEGORY_DRIFT">Unknown Category</button>
+                <button type="button" class="pill-btn" data-status="PROMOTED">Approved</button>
+              </div>
+              <span id="review-showing-count" style="font-size:12.5px; color:var(--text-muted);" class="tnum"></span>
+            </div>
+
+            <div class="table-scroll-hint">
+              <span>Swipe to see Issue &amp; Action</span>
+              <span aria-hidden="true">&larr; &rarr;</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Size</th>
+                    <th>Colour</th>
+                    <th class="num-col">Price</th>
+                    <th>Issue</th>
+                    <th style="text-align:right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="review-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             4. CLEAN CATALOGUE PAGE
+             ================================================================ -->
+        <section id="view-catalogue" class="view-section hidden">
+          <div class="page-header">
+            <div>
+              <h1 title="Storage: SQLite (curated_records)">Clean Catalogue</h1>
+              <p>Approved products ready to use or export.</p>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-primary" id="btn-add-product">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Add Product</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="toolbar">
+              <div class="toolbar-group" style="flex:1 1 auto;">
+                <input class="input" type="search" id="catalogue-search" placeholder="Search products…" aria-label="Search approved products" style="width:300px;" />
+                <select class="select" id="catalogue-filter-category" aria-label="Filter by category">
+                  <option value="ALL">All Categories</option>
+                  <option value="Shirts">Shirts</option>
+                  <option value="Trousers">Trousers</option>
+                  <option value="Jackets">Jackets</option>
+                  <option value="Dresses">Dresses</option>
+                  <option value="Knitwear">Knitwear</option>
+                  <option value="Shoes">Shoes</option>
+                </select>
+              </div>
+              <span id="catalogue-showing-count" style="font-size:12.5px; color:var(--text-muted);" class="tnum"></span>
+            </div>
+
+            <div class="table-scroll-hint">
+              <span>Swipe for Price &amp; Actions</span>
+              <span aria-hidden="true">&larr; &rarr;</span>
+            </div>
+            <div class="table-wrap" id="catalogue-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="col-prod-id">Product ID</th>
+                    <th class="col-prod-name">Product Name</th>
+                    <th>Category</th>
+                    <th>Size</th>
+                    <th>Colour</th>
+                    <th class="num-col">Price</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="catalogue-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             5. REPORTS PAGE
+             ================================================================ -->
+        <section id="view-reports" class="view-section hidden">
+          <div class="page-header">
+            <div>
+              <h1 title="Storage: SQLite (pipeline_runs &amp; curated_records)">Reports</h1>
+              <p>Summary of checked files and clean products.</p>
+            </div>
+            <div class="action-group">
+              <a class="btn btn-sm" href="/api/export/csv" download="cleaned_curated_dataset.csv">Export CSV</a>
+              <a class="btn btn-sm" href="/api/export/json" download="cleaned_curated_dataset.json">Export JSON</a>
+              <a class="btn btn-sm btn-primary" href="/api/export/report" download="pipeline_report.md">Export Report</a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Summary</div>
+              </div>
+              <span class="badge badge-info badge-plain tnum" id="reports-latest-run-badge">Latest: —</span>
+            </div>
+            <div class="panel-body">
+              <div class="grid-4col" id="reports-totals-grid"></div>
+            </div>
+          </div>
+
+          <div class="grid-2col">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">By Category</div>
+                  <div class="panel-subtitle">Clean product count and average price.</div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th class="num-col">Products</th>
+                      <th class="num-col">Avg Price</th>
+                      <th class="num-col">Range</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reports-cat-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">By Size</div>
+                  <div class="panel-subtitle">Clean products by clothing size.</div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Size</th>
+                      <th class="num-col">Products</th>
+                      <th class="num-col">Avg Price</th>
+                      <th class="num-col">Range</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reports-size-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Inspections</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Inspection</th>
+                    <th>File</th>
+                    <th>Date</th>
+                    <th class="num-col">Received</th>
+                    <th class="num-col">Valid</th>
+                    <th class="num-col">Held</th>
+                    <th>Format</th>
+                  </tr>
+                </thead>
+                <tbody id="reports-runs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">More Details</div>
+                <div class="panel-subtitle">View column checks and data change charts.</div>
+              </div>
+              <div class="action-group">
+                <button type="button" class="btn btn-sm" id="btn-reports-to-schema">File Format Check</button>
+                <button type="button" class="btn btn-sm" id="btn-reports-to-dist">Data Changes</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             6. ADVANCED ANALYSIS: FILE FORMAT CHECK
+             ================================================================ -->
+        <section id="view-adv-schema" class="view-section hidden">
+          <div class="page-header">
+            <div>
+              <h1>File Format Check</h1>
+              <p>Compare an uploaded file against the expected columns and formats.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <label for="adv-schema-select" style="font-size:12.5px; font-weight:600; color:var(--text-secondary);">Compare Expected Format vs:</label>
+                <select class="select" id="adv-schema-select" style="max-width:420px;"></select>
+              </div>
+              <div class="toolbar-group" id="adv-schema-badges"></div>
+            </div>
+            <div class="panel-body">
+              <div id="adv-schema-cards" class="grid-2col" style="margin-bottom:18px;"></div>
+
+              <div class="table-wrap" style="border:1px solid var(--border-hairline); border-radius:var(--radius-sm);">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Expected Format</th>
+                      <th>Uploaded Format</th>
+                      <th>Change</th>
+                      <th class="num-col">Blank</th>
+                      <th>Sample</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adv-schema-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             7. ADVANCED ANALYSIS: DATA CHANGES (CHARTS)
+             ================================================================ -->
+        <section id="view-adv-distribution" class="view-section hidden">
+          <div class="page-header">
+            <div>
+              <h1>Data Changes</h1>
+              <p>Record counts, issues, and average prices across inspections.</p>
+            </div>
+          </div>
+
+          <div class="grid-2col">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Records &amp; Issues by Inspection</div>
+                  <div class="panel-subtitle">Compared against the 15-row expected format.</div>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-dot amber"></span>Received</span>
+                  <span class="legend-item"><span class="legend-dot teal"></span>Valid Clean</span>
+                  <span class="legend-item"><span class="legend-dot coral"></span>Held / Drift</span>
+                  <span class="legend-item"><span style="width:14px;border-top:2px dashed var(--accent-primary);display:inline-block;"></span>Expected Format (15)</span>
+                </div>
+                <div id="adv-chart-runs"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Price by Category</div>
+                  <div class="panel-subtitle">Average INR price and product count in Clean Catalogue.</div>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-valid);"></span>Average Price (INR)</span>
+                </div>
+                <div id="adv-chart-categories"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             8. ADVANCED ANALYSIS: INSPECTION HISTORY
+             ================================================================ -->
+        <section id="view-adv-history" class="view-section hidden">
+          <div class="page-header">
+            <div>
+              <h1 title="Storage: SQLite (pipeline_runs)">Inspection History</h1>
+              <p>All past file checks, newest first.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="table-wrap history-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Inspection</th>
+                    <th>Source</th>
+                    <th>Date</th>
+                    <th class="num-col">Received</th>
+                    <th class="num-col">Valid</th>
+                    <th class="num-col">Held</th>
+                    <th class="num-col" title="Volume shift vs 15-row expected format">Shift</th>
+                    <th>Format</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adv-history-tbody"></tbody>
+              </table>
+            </div>
+            <div class="history-mobile-cards" id="adv-history-cards" aria-label="Inspection history list"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             9. ADVANCED ANALYSIS: DATA CHECKS
+             ================================================================ -->
+        <section id="view-adv-quality" class="view-section hidden">
+          <div class="page-header">
+            <div>
+              <h1>Data Checks</h1>
+              <p>Issue counts found in each inspection.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-body">
+              <div id="adv-dq-bar" style="margin-bottom:16px;"></div>
+              <div class="table-wrap" style="border:1px solid var(--border-hairline); border-radius:var(--radius-sm);">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Inspection</th>
+                      <th>Source</th>
+                      <th class="num-col">Checked</th>
+                      <th class="num-col">Valid</th>
+                      <th class="num-col">Missing</th>
+                      <th class="num-col">Duplicates</th>
+                      <th class="num-col">Invalid</th>
+                      <th class="num-col">Format / Category</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adv-dq-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ================================================================
+             10. ADVANCED ANALYSIS: ORIGINAL UPLOADS
+             ================================================================ -->
+        <section id="view-adv-raw-archive" class="view-section hidden">
+          <div class="page-header">
+            <div>
+              <h1 title="Storage: MongoDB Atlas (dataguard_raw)">Original Uploads</h1>
+              <p>Original supplier files are safely stored before cleaning.</p>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-sm" id="btn-mongo-refresh">Refresh</button>
+            </div>
+          </div>
+
+          <div class="home-summary-strip">
+            <div class="summary-pill-card">
+              <div class="summary-pill-label">Cloud Backup</div>
+              <div class="summary-pill-value text-val" id="mongo-conn-state">Checking…</div>
+              <div class="summary-pill-sub mono" id="mongo-conn-meta">—</div>
+            </div>
+            <div class="summary-pill-card">
+              <div class="summary-pill-label">Saved Files</div>
+              <div class="summary-pill-value tnum" id="mongo-batch-count">0</div>
+              <div class="summary-pill-sub">Original uploaded files</div>
+            </div>
+            <div class="summary-pill-card">
+              <div class="summary-pill-label">Original Records</div>
+              <div class="summary-pill-value tnum" id="mongo-raw-count">0</div>
+              <div class="summary-pill-sub">Preserved source rows</div>
+            </div>
+          </div>
+
+          <div id="mongo-status-notice" class="alert-banner warning hidden" role="status"></div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Uploaded Files</div>
+                <div class="panel-subtitle">Original files stored alongside each inspection.</div>
+              </div>
+              <div class="action-group">
+                <select class="select" id="mongo-archive-prepared-select" aria-label="Choose sample file to save" style="min-height:30px; padding:4px 8px; font-size:12.5px;">
+                  <option value="clothing_baseline">clothing_baseline.csv</option>
+                  <option value="clothing_weekly_update">clothing_weekly_update.csv</option>
+                  <option value="clothing_schema_drift">clothing_schema_drift.csv</option>
+                  <option value="clothing_mock_api_response">clothing_mock_api_response.json</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-primary" id="btn-mongo-archive-prepared">Save Copy</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>File</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th class="num-col">Rows</th>
+                    <th>Columns</th>
+                    <th>Inspection</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="mongo-batches-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel hidden" id="mongo-batch-detail-panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title" id="mongo-detail-title">File Details</div>
+                <div class="panel-subtitle mono" id="mongo-detail-meta"></div>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" id="btn-mongo-detail-close">Close</button>
+            </div>
+            <div class="panel-body">
+              <div class="section-sub-label">Detected Columns (Technical Snapshot)</div>
+              <div class="table-wrap" style="border:1px solid var(--border-hairline); border-radius:var(--radius-sm); margin-bottom:20px;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Column</th>
+                      <th>Type</th>
+                      <th class="num-col">Blank</th>
+                      <th>Sample Values</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mongo-detail-schema-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="section-sub-label">Original Records (Click Compare to see changes)</div>
+              <div class="table-wrap" style="border:1px solid var(--border-hairline); border-radius:var(--radius-sm); margin-bottom:18px;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="num-col">Row #</th>
+                      <th>Product ID</th>
+                      <th>Fields</th>
+                      <th>Status</th>
+                      <th style="text-align:right;">Compare</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mongo-detail-records-tbody"></tbody>
+                </table>
+              </div>
+
+              <div id="mongo-lineage-box" class="hidden">
+                <div class="section-sub-label">Version History (Original &rarr; Needs Review &rarr; Clean Catalogue)</div>
+                <div class="lineage-grid" id="mongo-lineage-grid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SLIDE-OVER SIDE PANEL: REVIEW & FIX INDIVIDUAL PRODUCT
+       ====================================================================== -->
+  <div id="review-drawer-backdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-product-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawer-product-title">Review Product</h2>
+          <div class="mono" id="drawer-product-id" style="color:var(--text-muted); margin-top:2px;"></div>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-drawer-close" aria-label="Close side panel">Close</button>
+      </div>
+
+      <form id="review-fix-form" style="display:flex; flex-direction:column; flex:1; overflow:hidden;" novalidate>
+        <div class="drawer-body">
+          <input type="hidden" id="drawer-quarantine-id" value="" />
+
+          <!-- Incoming Raw Supplier Information -->
+          <div>
+            <div style="font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:8px;">
+              Original Supplier Data
+            </div>
+            <div class="incoming-summary-box" id="drawer-incoming-box"></div>
+          </div>
+
+          <!-- Plain-Language Issue Explanation -->
+          <div id="drawer-problem-banner" class="alert-banner warning" style="margin-bottom:0;"></div>
+
+          <!-- Validation / Revalidation Feedback -->
+          <div id="drawer-validation-error" class="alert-banner error hidden" role="alert" tabindex="-1" style="margin-bottom:0;"></div>
+          <div id="drawer-validation-ok" class="alert-banner success hidden" role="status" style="margin-bottom:0;"></div>
+
+          <!-- Editable Correction Fields -->
+          <div>
+            <div style="font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:10px;">
+              Edit Details
+            </div>
+            <div class="form-grid">
+              <div class="form-field suggest-field-wrap" data-suggest-field="product_id">
+                <label for="fix-product-id">Product ID <span class="required-star">*</span></label>
+                <input class="input mono suggest-input" id="fix-product-id" data-field="product_id" type="text" autocomplete="off" required />
+              </div>
+
+              <div class="form-field">
+                <label for="fix-product-name">Product Name <span class="required-star">*</span></label>
+                <input class="input" id="fix-product-name" type="text" required />
+              </div>
+
+              <div class="form-field suggest-field-wrap" data-suggest-field="category">
+                <label for="fix-category">Category <span class="required-star">*</span></label>
+                <select class="select suggest-input" id="fix-category" data-field="category" required>
+                  <option value="">Select category</option>
+                  <option value="Shirts">Shirts</option>
+                  <option value="Trousers">Trousers</option>
+                  <option value="Jackets">Jackets</option>
+                  <option value="Dresses">Dresses</option>
+                  <option value="Knitwear">Knitwear</option>
+                  <option value="Shoes">Shoes</option>
+                </select>
+              </div>
+
+              <div class="form-field suggest-field-wrap" data-suggest-field="size">
+                <label for="fix-size">Size <span class="required-star">*</span></label>
+                <select class="select suggest-input" id="fix-size" data-field="size" required>
+                  <option value="">Select size</option>
+                  <option value="XS">XS</option>
+                  <option value="S">S</option>
+                  <option value="M">M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                </select>
+              </div>
+
+              <div class="form-field suggest-field-wrap" data-suggest-field="color">
+                <label for="fix-color">Colour <span class="required-star">*</span></label>
+                <input class="input suggest-input" id="fix-color" data-field="color" type="text" autocomplete="off" required />
+              </div>
+
+              <div class="form-field suggest-field-wrap" data-suggest-field="price">
+                <label for="fix-price">Price (INR) <span class="required-star">*</span></label>
+                <input class="input mono suggest-input" id="fix-price" data-field="price" type="number" step="0.01" placeholder="Enter price" autocomplete="off" required />
+              </div>
+
+              <div class="form-field suggest-field-wrap" data-suggest-field="currency">
+                <label for="fix-currency">Currency <span class="required-star">*</span></label>
+                <input class="input mono suggest-input" id="fix-currency" data-field="currency" type="text" placeholder="INR" autocomplete="off" required />
+              </div>
+
+              <div class="form-field suggest-field-wrap" data-suggest-field="updated_at">
+                <label for="fix-updated-at">Date (YYYY-MM-DD) <span class="required-star">*</span></label>
+                <input class="input mono suggest-input" id="fix-updated-at" data-field="updated_at" type="date" autocomplete="off" required />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <button type="button" class="btn" id="btn-drawer-cancel">Cancel</button>
+          <button type="submit" class="btn" id="btn-save-correction">Check Changes</button>
+          <button type="button" class="btn btn-primary" id="btn-approve-product" disabled>Approve</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL: ADD / EDIT CLEAN CATALOGUE PRODUCT
+       ====================================================================== -->
+  <div id="product-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="product-modal-title">Add Product</h3>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-product-modal-close">Close</button>
+      </div>
+      <form id="product-modal-form" novalidate>
+        <div class="modal-body">
+          <div id="product-modal-error" class="alert-banner error hidden" role="alert" tabindex="-1" style="margin-bottom:12px;"></div>
+          <input type="hidden" id="pm-mode" value="add" />
+          <input type="hidden" id="pm-id" value="" />
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="pm-product-id">Product ID <span class="required-star">*</span></label>
+              <input class="input mono" id="pm-product-id" type="text" placeholder="CL-2026-601" required />
+            </div>
+            <div class="form-field">
+              <label for="pm-product-name">Product Name <span class="required-star">*</span></label>
+              <input class="input" id="pm-product-name" type="text" placeholder="Basic Cotton Shirt" required />
+            </div>
+            <div class="form-field">
+              <label for="pm-category">Category <span class="required-star">*</span></label>
+              <select class="select" id="pm-category" required>
+                <option value="Shirts">Shirts</option>
+                <option value="Trousers">Trousers</option>
+                <option value="Jackets">Jackets</option>
+                <option value="Dresses">Dresses</option>
+                <option value="Knitwear">Knitwear</option>
+                <option value="Shoes">Shoes</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pm-size">Size <span class="required-star">*</span></label>
+              <select class="select" id="pm-size" required>
+                <option value="XS">XS</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pm-color">Colour <span class="required-star">*</span></label>
+              <input class="input" id="pm-color" type="text" placeholder="Navy" required />
+            </div>
+            <div class="form-field">
+              <label for="pm-price">Price (INR) <span class="required-star">*</span></label>
+              <input class="input mono" id="pm-price" type="number" step="0.01" placeholder="1499" required />
+            </div>
+            <div class="form-field">
+              <label for="pm-currency">Currency</label>
+              <input class="input mono" id="pm-currency" type="text" value="INR" readonly />
+            </div>
+            <div class="form-field">
+              <label for="pm-updated-at">Updated Date <span class="required-star">*</span></label>
+              <input class="input mono" id="pm-updated-at" type="date" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" id="btn-product-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-product-modal-submit">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL: DESTRUCTIVE CONFIRMATION (Delete Product / Discard / Reset Demo)
+       ====================================================================== -->
+  <div id="confirm-modal-backdrop" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title">Confirm Action</h3>
+        <button type="button" class="btn btn-sm btn-ghost" id="confirm-modal-close">Close</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" style="font-size:13.5px; color:var(--text-secondary); line-height:1.55;"></p>
+        <div id="confirm-type-wrap" class="confirm-input-wrap hidden">
+          <label for="confirm-type-input" id="confirm-type-label" style="font-size:12px; font-weight:600; color:var(--text-primary);"></label>
+          <input class="input mono" id="confirm-type-input" type="text" autocomplete="off" placeholder="RESET DATAGUARD" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="confirm-modal-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger-solid" id="confirm-modal-proceed">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portal for custom dark smoked-glass dropdown menus -->
+  <div id="dg-select-portal" class="dg-select-portal"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

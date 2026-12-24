@@ -1,0 +1,17 @@
+product_id,product_name,category,size,color,price,currency,updated_at
+CL-2026-201,Pinpoint Oxford Formal Shirt,Shirts,M,Ivory,1549,INR,2026-03-04
+CL-2026-202,Garment-Dyed Utility Shirt,Shirts,L,Olive,1699,INR,2026-03-06
+CL-2026-203,Tapered Cotton Twill Trousers,Trousers,M,Navy,2099,INR,2026-03-09
+CL-2026-203,Tapered Cotton Twill Trousers,Trousers,M,Navy,2099,INR,2026-03-09
+CL-2026-104,Tailored Stretch Chino Trousers,Trousers,M,Sand,1999,INR,2026-01-18
+CL-2026-204,High-Waist Wide Leg Trousers,Trousers,S,Charcoal,2299,INR,2026-03-12
+CL-2026-205,Canvas Chore Work Jacket,Jackets,L,Sand,3599,INR,2026-03-15
+CL-2026-206,Windproof Hooded Shell Jacket,Jackets,XL,Black,4199,INR,2026-03-18
+CL-2026-207,Tiered Poplin Day Dress,Dresses,M,Olive,2499,INR,2026-03-20
+CL-2026-208,Sleeveless Linen Shift Dress,Dresses,XS,Sand,2199,INR,2026-03-23
+CL-2026-209,Textured Waffle Knit Sweater,Knitwear,L,Navy,2249,INR,2026-03-25
+CL-2026-210,Soft Lambswool Polo Cardigan,Knitwear,M,Burgundy,2599,INR,2026-03-28
+CL-2026-211,Linen Mandarin Collar Shirt,Shirts,M,Ivory,,INR,2026-03-29
+CL-2026-212,Pleated Satin Midi Dress,Dresses,S,Burgundy,,INR,2026-03-30
+CL-2026-213,Cropped Relaxed Chino Trousers,Trousers,XXL_CUSTOM,Charcoal,1899,INR,2026-04-01
+CL-2026-214,Cable-Knit Merino Pullover,Knitwear,L,Olive,-899,INR,2026-04-02

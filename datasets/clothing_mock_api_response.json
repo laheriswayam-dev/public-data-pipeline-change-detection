@@ -1,0 +1,163 @@
+{
+  "dataset_label": "SYNTHETIC DEMONSTRATION DATA",
+  "api_version": "2.1.0-catalogue",
+  "source_name": "Partner Clothing Catalogue API Feed (Saved Mock Response)",
+  "endpoint": "https://api.catalogue-feed.example/v2/products/weekly-sync",
+  "fetched_at": "2026-06-15T09:00:00Z",
+  "records": [
+    {
+      "product_id": "CL-2026-401",
+      "product_name": "Heavyweight Overdyed Tee Shirt",
+      "category": "Shirts",
+      "size": "M",
+      "color": "Charcoal",
+      "price": 1299,
+      "currency": "INR",
+      "updated_at": "2026-06-02",
+      "warehouse_code": "WH-WEST-01"
+    },
+    {
+      "product_id": "CL-2026-402",
+      "product_name": "Striped Seersucker Summer Shirt",
+      "category": "Shirts",
+      "size": "L",
+      "color": "Navy",
+      "price": 1649,
+      "currency": "INR",
+      "updated_at": "2026-06-03",
+      "warehouse_code": "WH-WEST-01"
+    },
+    {
+      "product_id": "CL-2026-403",
+      "product_name": "Tailored Linen Blend Trousers",
+      "category": "Trousers",
+      "size": "M",
+      "color": "Sand",
+      "price": 2349,
+      "currency": "INR",
+      "updated_at": "2026-06-05",
+      "warehouse_code": "WH-NORTH-02"
+    },
+    {
+      "product_id": "CL-2026-404",
+      "product_name": "Cargo Ripstop Fatigue Trousers",
+      "category": "Trousers",
+      "size": "L",
+      "color": "Olive",
+      "price": 2199,
+      "currency": "INR",
+      "updated_at": "2026-06-06",
+      "warehouse_code": "WH-NORTH-02"
+    },
+    {
+      "product_id": "CL-2026-405",
+      "product_name": "Lightweight Bomber Jacket",
+      "category": "Jackets",
+      "size": "M",
+      "color": "Black",
+      "price": 3699,
+      "currency": "INR",
+      "updated_at": "2026-06-08",
+      "warehouse_code": "WH-SOUTH-01"
+    },
+    {
+      "product_id": "CL-2026-406",
+      "product_name": "Suede Collar Coach Jacket",
+      "category": "Jackets",
+      "size": "XL",
+      "color": "Navy",
+      "price": 3999,
+      "currency": "INR",
+      "updated_at": "2026-06-09",
+      "warehouse_code": "WH-SOUTH-01"
+    },
+    {
+      "product_id": "CL-2026-407",
+      "product_name": "Smocked Cotton Sundress",
+      "category": "Dresses",
+      "size": "S",
+      "color": "Ivory",
+      "price": 2549,
+      "currency": "INR",
+      "updated_at": "2026-06-10",
+      "warehouse_code": "WH-WEST-01"
+    },
+    {
+      "product_id": "CL-2026-408",
+      "product_name": "halter Pleated Cocktail Dress",
+      "category": "Dresses",
+      "size": "M",
+      "color": "Burgundy",
+      "price": 2899,
+      "currency": "INR",
+      "updated_at": "2026-06-11",
+      "warehouse_code": "WH-WEST-01"
+    },
+    {
+      "product_id": "CL-2026-409",
+      "product_name": "Cotton Cable Crewneck Knit",
+      "category": "Knitwear",
+      "size": "L",
+      "color": "Sand",
+      "price": 2149,
+      "currency": "INR",
+      "updated_at": "2026-06-12",
+      "warehouse_code": "WH-NORTH-02"
+    },
+    {
+      "product_id": "CL-2026-410",
+      "product_name": "Merino Zip-Neck Cardigan",
+      "category": "Knitwear",
+      "size": "XS",
+      "color": "Charcoal",
+      "price": 2449,
+      "currency": "INR",
+      "updated_at": "2026-06-13",
+      "warehouse_code": "WH-SOUTH-01"
+    },
+    {
+      "product_id": "CL-2026-401",
+      "product_name": "Heavyweight Overdyed Tee Shirt",
+      "category": "Shirts",
+      "size": "M",
+      "color": "Charcoal",
+      "price": 1299,
+      "currency": "INR",
+      "updated_at": "2026-06-02",
+      "warehouse_code": "WH-WEST-01"
+    },
+    {
+      "product_id": "CL-2026-411",
+      "product_name": "Relaxed Camp Collar Linen Shirt",
+      "category": "Shirts",
+      "size": "L",
+      "color": "Olive",
+      "price": null,
+      "currency": "INR",
+      "updated_at": "2026-06-14",
+      "warehouse_code": "WH-WEST-01"
+    },
+    {
+      "product_id": "CL-2026-412",
+      "product_name": "Structured Denim Overshirt",
+      "category": "Jackets",
+      "size": "FREE_SIZE",
+      "color": "Navy",
+      "price": -1450,
+      "currency": "INR",
+      "updated_at": "2026-06-14",
+      "warehouse_code": "WH-NORTH-02"
+    },
+    {
+      "product_id": "CL-2026-413",
+      "product_name": "Vulcanized Canvas Low Sneakers",
+      "category": "Footwear",
+      "size": "L",
+      "color": "Ivory",
+      "price": 3299,
+      "currency": "INR",
+      "updated_at": "2026-06-15",
+      "warehouse_code": "WH-SOUTH-01"
+    }
+  ]
+}

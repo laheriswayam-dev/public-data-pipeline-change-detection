@@ -1,0 +1,17 @@
+{
+  "name": "dataguard-pipeline-change-detection",
+  "version": "1.0.0",
+  "description": "DataGuard — Public Data Pipeline Change Detection & Curated Dataset Management",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/pipeline.test.js tests/mongodb.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mongoose": "^9.13.1"
+  }
+}
